@@ -2,7 +2,13 @@
 
 휘슬 3.x 홈에서 열 수 있는 정적 웹앱입니다. Android 프로젝트와 별도인 `whistle-nabi` 저장소용입니다. 첫 화면에는 2026년 12월 30일 기준 공공서비스 10,825건과 행사 1,510건이 들어 있습니다. 맞춤 조건이 연결된 8,565건과 자동차 관련 공고는 공공서비스에 이미 포함돼 있습니다. 지난 행사는 진행 중인 행사와 분리합니다.
 
-## 맥에서 첫 배포
+## 바로 열기
+
+[나비 홈](https://kimcheol.github.io/whistle-nabi/) · [민트색 차 누르기](https://kimcheol.github.io/whistle-nabi/entry.html) · [앱 WebView](https://kimcheol.github.io/whistle-nabi/?embed=whistle) · [출처별 기준일](https://kimcheol.github.io/whistle-nabi/data/version.json)
+
+운영 중인 이 저장소는 이미 초기화했습니다. **같은 저장소에 첫 배포 절차를 반복할 필요가 없습니다.** 관리자는 [Actions Secrets](https://github.com/KimCheol/whistle-nabi/settings/secrets/actions)에 사용할 출처의 키만 등록하고 [Nabi Pages](https://github.com/KimCheol/whistle-nabi/actions/workflows/nabi-pages.yml)에서 수집 옵션을 켜고 실행하면 됩니다. 키가 없는 경우에는 기준일이 표시된 기존 자료로 열립니다.
+
+## 새 계정의 저장소에 처음 배포하는 경우
 
 Git과 GitHub CLI가 필요합니다. CLI가 없으면 [GitHub CLI](https://cli.github.com/)를 설치하세요. Homebrew에서는 `brew install gh`로 설치할 수 있습니다.
 
@@ -49,7 +55,7 @@ bash publish.command
 ## 운영
 
 - `.github/workflows/nabi-pages.yml`은 매일 18시 17분 UTC, 한국 시각 다음 날 03시 17분으로 예약했습니다. GitHub의 실제 시작 시간은 늦어질 수 있습니다. 공개 저장소가 장기 미사용 상태라면 [예약 작업 안내](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)에 따라 활성화 상태를 확인하세요.
-- 기본 브랜치에서 배포 파일을 변경하거나 수동 실행할 때 갱신 옵션을 끄면 수집 없이 검증·빌드·배포합니다. 키가 하나도 없으면 갱신 실행은 실패로 남고 이미 열린 화면은 유지됩니다.
+- 기본 브랜치에서 배포 파일을 변경하거나 수동 실행할 때 갱신 옵션을 끄면 수집 없이 검증·빌드·배포합니다. 키가 하나도 없으면 수집과 재배포를 건너뛰고 요약과 경고에 키 미등록 상태를 남깁니다.
 - 정부24 누락, 중복, 건수 급감이나 페이지 변동이 있으면 해당 결과를 버립니다. 일부 출처만 실패하면 그 출처의 자료와 기준일은 유지하고 정상 출처만 배포합니다. 이 경우에도 실패가 보이도록 마지막 단계를 실패 처리합니다. 모두 실패하면 배포하지 않습니다.
 - 검증을 통과한 `data/benefits.json`만 봇으로 커밋하고 같은 결과를 배포합니다. 새 혜택은 웹에서 주제 분류 규칙을 적용합니다. 최근 변경 이력은 90일간 관리합니다. 최초 갱신은 실제 원문과 기존 자료의 표기 차이로 변경이 많이 잡힐 수 있습니다.
 - 저장소 정책상 기본 브랜치에 봇 쓰기가 거부되면 배포 이전에 중단됩니다. 보호 규칙이나 조직 정책을 바꾸기 전에 해당 저장소 관리자와 확인하세요. 잘못된 수집을 되돌릴 때는 Actions에서 갱신을 잠시 끄고 정상 커밋의 `data/benefits.json`만 복구하여 새 커밋으로 배포합니다.
