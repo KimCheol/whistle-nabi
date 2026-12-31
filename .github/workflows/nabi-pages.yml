@@ -27,6 +27,7 @@ jobs:
     permissions:
       contents: write
     outputs:
+      enabled: ${{ steps.pull.outputs.enabled }}
       partial: ${{ steps.pull.outputs.partial }}
     steps:
       - uses: actions/checkout@v6
@@ -49,12 +50,13 @@ jobs:
           TOUR_SERVICE_KEY: ${{ secrets.TOUR_SERVICE_KEY }}
           CULTURE_SERVICE_KEY: ${{ secrets.CULTURE_SERVICE_KEY }}
         run: python ops/refresh.py
-      - name: Report missing credentials on scheduled updates
+      - name: Keep the previous site when no provider is configured
         if: steps.pull.outputs.enabled == 'false'
         run: |
-          echo "::error::등록된 데이터 키가 없습니다. GOV24_SERVICE_KEY 등 한 가지 이상을 Actions Secrets에 등록하세요. 현재 Pages 배포를 유지합니다."
-          exit 1
+          echo "::warning::등록된 키가 없어 수집과 배포를 건너뜁니다. Actions Secrets에 승인받은 출처의 키를 등록하세요."
+          echo '자료 수집과 배포를 건너뛰었습니다. 기존 기준일을 유지합니다.' >> "$GITHUB_STEP_SUMMARY"
       - name: Build the website from the validated snapshot
+        if: steps.pull.outputs.enabled != 'false'
         run: |
           python ops/build.py
           for src in dist/*.js; do node --check "$src"; done
@@ -71,11 +73,13 @@ jobs:
           git add -- data/benefits.json
           git commit -m "Update Nabi public data $(TZ=Asia/Seoul date +%F)" -- data/benefits.json
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$BRANCH"
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5.0.1
+        if: steps.pull.outputs.enabled != 'false'
         with:
           path: ./dist
   publish:
     needs: prepare
+    if: needs.prepare.outputs.enabled != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:
@@ -86,7 +90,7 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     steps:
       - name: Publish this same checked artifact
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
         id: publish
       - name: Mark partial refresh so a feed failure cannot go unnoticed
         if: needs.prepare.outputs.partial == 'true'
