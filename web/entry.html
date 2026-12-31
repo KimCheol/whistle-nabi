@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff8f3">
+<title>휘슬 나비 · 홈 미리보기</title>
+<link rel="icon" type="image/png" href="whistle.png">
+<link rel="preload" as="font" href="PretendardVariable.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="entry.css">
+</head>
+<body>
+<main>
+ <section class="inspector" aria-label="나비 동작 미리보기">
+   <div class="signature"><img width="24" height="24" src="whistle.png" alt="">휘슬 3.x <i></i> 홈 미리보기</div>
+   <div class="stage"><span class="kit" aria-hidden="true"></span></div>
+   <h1>휘슬 나비</h1>
+   <p>홈 오른쪽 아래 차에 탄 나비를 눌러 보세요.<br>로그인 없이 내 주변 혜택을 볼 수 있어요.</p>
+   <div class="choices" role="group" aria-label="고양이 동작 선택"></div>
+ </section>
+ <section class="phone" aria-label="휘슬 앱 미리보기">
+   <div id="home">
+    <div class="homeBar"><b><img src="whistle.png" alt="" width="28" height="28">휘슬</b><small>비회원 홈 예시</small><button type="button" id="motionOpen" aria-haspopup="dialog">동작 보기</button></div>
+    <div class="dashboard" aria-label="배경용 홈 예시">
+      <div class="welcome">
+        <h2>주차할 때도<br>휘슬이 함께해요</h2>
+        <p>주정차단속 알림 서비스</p>
+        <div class="street" aria-hidden="true">
+         <svg viewBox="0 0 360 144" preserveAspectRatio="none"><path fill="#dde7fe" d="M0 125V84h26v-15h36v30h15V78h34v22h23V58h32v18h24V37h19V20h4v17h8v49h26V58h18V30h33v58h17V43h23v15h22v86H0Z"/><path fill="#c5d6f7" d="M0 126Q130 98 243 110Q331 114 360 98V144H0Z"/><path fill="#bbccef" d="M0 138Q152 112 360 126V144H0Z"/><path d="M0 139L136 126M329 120L360 121" fill="none" stroke="#f4f8ff" stroke-width="3"/><g fill="white" opacity=".9"><path d="M287 21a9 9 0 0 1 8-10 14 14 0 0 1 27 3 6 6 0 0 1 6 7Z"/><path d="M146 42a6 6 0 0 1 6-6 10 10 0 0 1 18 0 6 6 0 0 1 5 6Z"/></g></svg>
+         <img src="driver.webp" alt="">
+        </div>
+      </div>
+      <section class="shortcuts">
+        <div><i><svg viewBox="0 0 32 32"><path fill="#ff6114" d="M6 23v-1c2-2 2-4 2-8a8 8 0 0 1 16 0c0 4 1 6 3 8v1q0 1-2 1H8q-2 0-2-1"/><path fill="#cb4810" d="M12 25a4 4 0 0 0 8 0Z"/><circle fill="#ffb179" cx="16" cy="6" r="3"/><path stroke="#fff" stroke-width="2.5" stroke-linecap="round" d="M12 14q0-2 2-3"/></svg></i>주정차 알림</div>
+        <div><i><svg viewBox="0 0 32 32"><rect fill="#397cf4" x="4" y="4" rx="8" width="24" height="24"/><path d="M13 22V10h4a4 4 0 0 1 0 8h-4" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg></i>주변 주차장</div>
+        <div><i><svg viewBox="0 0 32 32"><path d="M6 4q0-2 2-2h15q2 0 2 2v25l-5-3-4 3-5-3-5 3Z" fill="#14b897"/><path d="M11 9h9m-9 5h6" stroke="#fff" stroke-linecap="round" stroke-width="2.3"/><circle fill="#ffb32e" cx="23" cy="22" r="7"/><path d="M20 20l1.5 4 1.5-4 1.5 4 1.5-4" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i>과태료 조회</div>
+        <div><i><svg viewBox="0 0 32 32"><rect width="25" height="23" x="3" y="5" rx="6" fill="#8997b5"/><path d="M3 14h25v9q0 5-5 5H8q-5 0-5-5Z" fill="#dce3f5"/><path stroke="#263c7d" stroke-width="3" stroke-linecap="round" d="M10 4v4m11-4v4m-9 12 3 3 5-6"/></svg></i>자동차 검사</div>
+      </section>
+      <section class="driving">
+       <h3>운전 생활 가이드</h3>
+       <div class="article"><div class="art ticket"><span>P</span></div><div><small>주차 정보</small><b>우리 동네 주차장 찾는 법</b></div></div>
+       <div class="article"><div class="art snow"><svg viewBox="0 0 40 40"><path d="M20 4v32M6 12l28 16M6 28l28-16M15 7l5 5 5-5M15 33l5-5 5 5M6 18l7-2-2-7M29 31l-2-7 7-2M6 22l7 2-2 7M29 9l-2 7 7 2"/></svg></div><div><small>안전 운전</small><b>겨울철 출발 전 체크리스트</b></div></div>
+      </section>
+    </div>
+    <button class="fab" type="button" aria-label="휘슬 나비 열기" aria-controls="window"><span class="kit" aria-hidden="true"></span></button>
+    <div class="tabs" aria-label="하단 메뉴 예시">
+     <span><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z" fill="currentColor"/></svg>홈</span>
+     <span><svg viewBox="0 0 24 24"><path d="M3 11l2-5q.5-1 2-1h10q1.5 0 2 1l2 5M5 10h14q2 0 2 2v5H3v-5q0-2 2-2M5 17v2m14-2v2M6 13.5h2m8 0h2"/></svg>마이카</span>
+     <span><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8m-8 4h8m-8 4h4"/></svg>피드</span>
+     <span><svg viewBox="0 0 24 24"><path d="M10 19l-5 2v-5a8 8 0 0 1-2-5q0-8 9-8t9 8q0 8-11 8Z"/><path d="M8 11h.2m3.8 0h.2m3.8 0h.2"/></svg>메시지</span>
+     <span><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21q0-7 8-7t8 7Z"/></svg>내정보</span>
+    </div>
+   </div>
+   <section id="window" hidden aria-label="휘슬 나비 새 창">
+    <header>
+     <button id="prev" aria-label="뒤로 가기"><svg viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M3 12h18"/></svg></button>
+     <strong>휘슬 나비</strong>
+     <button id="close" aria-label="휘슬 나비 닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </header>
+    <div class="web">
+     <div class="loading" role="status"><span class="kit"></span><p>혜택을 불러오고 있어요</p><button id="retry" hidden>다시 시도</button></div>
+    </div>
+   </section>
+ </section>
+</main>
+<dialog aria-label="고양이 동작 미리보기">
+ <button id="finish" aria-label="동작 선택 닫기"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+ <div class="stage"><span class="kit" aria-hidden="true"></span></div>
+ <h2>나비의 일곱 가지 동작</h2>
+ <div class="choices" role="group" aria-label="동작 선택"></div>
+</dialog>
+<script src="entry.js"></script>
+</body>
+</html>
